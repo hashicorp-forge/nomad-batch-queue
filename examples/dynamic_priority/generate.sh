@@ -15,8 +15,10 @@ num_jobs="$2"
 cpu="$3"
 mem="$4"
 
+mkdir -p $PWD/jobs
+
 for ((index=0; index<num_jobs; index++)); do
-  filename="${id}_${index}.nomad"
+  filename="${id}_${index}.nomad.hcl"
 
   cat > $PWD/jobs/$filename <<EOF
 job "${id}_${index}" {
