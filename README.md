@@ -4,8 +4,8 @@
 Currently, when many batch workloads are queued in Nomad, the one to run next
 is chosen "at random" amongst other batch jobs of that same priority.
 
-Nomad Batch Queues introduces a builtin mechanism for configuring internal queues 
-for Nomad batch workloads in order to gain better control of which jobs run first 
+Nomad Batch Queues introduces a builtin mechanism for configuring internal queues
+for Nomad batch workloads in order to gain better control of which jobs run first
 when the number of batch workloads is greater than the amount of compute/memory available.
 
 In the future there may exist different queue implementations that have different
@@ -15,7 +15,8 @@ the Dynamic Priority Queue.
 ## How do I setup a Nomad Batch Queue?
 
 This guide follows the `f-batch-job-queue` branch and is up-to-date as of
-commit `a76dffa95cf376b8bd8d6e60bd80f1450070f58c`.
+commit `0df843106921e2dc05b345a34fe3c39189764d2d`.
+
 
 An example default scheduler config to configure a global cluster queue.
 
@@ -87,8 +88,28 @@ job (a positive usage_weight means less priority, a negative weight means more p
 The overall algorithm for calculating the dynamic priority follows the below calculation:
 
 ```
-AdjustedPriority = Base Priority + 
-  (min(WorkloadAge, MaxAge) / MaxAge * AgeWeight) + 
-  ((1 - TenantUsage / TotalUsage) * UsageWeight) + 
-  ((1 – min(JobSize, Maxsize) / MaxSize) * SizeWeight) 
+AdjustedPriority = Base Priority +
+  (min(WorkloadAge, MaxAge) / MaxAge * AgeWeight) +
+  ((1 - TenantUsage / TotalUsage) * UsageWeight) +
+  ((1 – min(JobSize, Maxsize) / MaxSize) * SizeWeight)
 ```
+
+## Viewing the batch queue
+
+The batch queue can be viewed by using the cli command `nomad queue jobs` to
+view the jobs currently queued, along with each job's adjusted priority and
+scoring for what dimensions are contributing to that adjustment:
+
+`Usage` is the adjustment made for the amount of resource consumption a given
+tenant is using. Tenants which have consumed more resources will have jobs that
+are queued lower in priority if the `usage_weight` is set.
+
+`Age` is the adjustment made for the amount of a time a job is waiting in the
+queue, if the `age_weight` is set. Jobs that have been waiting longer will be
+given higher priority.
+
+`Size` is the adjustment made for the resource size of the job, if
+`size_weight` is set.
+
+In addition to jobs, the tenants and their total usage of shared resources can
+be viewed by running `nomad queue tenants`
