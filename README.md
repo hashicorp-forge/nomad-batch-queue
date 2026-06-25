@@ -15,7 +15,8 @@ the Dynamic Priority Queue.
 ## How do I setup a Nomad Batch Queue?
 
 This guide follows the `f-batch-job-queue` branch and is up-to-date as of
-commit `a97d40a19562048615342e4907b3c6722d866c61`.
+commit `0df843106921e2dc05b345a34fe3c39189764d2d`.
+
 
 An example default scheduler config to configure a global cluster queue.
 
