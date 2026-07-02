@@ -1,9 +1,17 @@
 # Dynamic Priority Queue
 
-The provided server config can be run in dev mode via `nomad agent -dev -config /path/to/examples/dynamic_priority/server_config.hcl`
+The provided server config can be run in dev mode via:
 
-Use generate.sh to generate some test jobs. The first argument should be
-the unique ID for that job and the second is the number of batch jobs to generate.
+```
+nomad agent -dev -config /path/to/examples/dynamic_priority/server_config.hcl
+```
+
+Use `generate.sh <id> <num_jobs> <cpu> <mem>` to generate some test jobs:
+
+ - `id`: Job ID
+ - `num_jobs`: How many jobspecs to generate
+ - `cpu`: MHz each job should require
+ - `mem`: MB of memory each job should require
 
 Ex. `./generate foo 10 10000 50000` and `./generate bar 10 10000 50000`
 
