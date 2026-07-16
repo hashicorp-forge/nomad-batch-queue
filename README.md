@@ -8,6 +8,9 @@ Nomad Batch Queues introduces a builtin mechanism for configuring internal queue
 for Nomad batch workloads in order to gain better control of which jobs run first
 when the number of batch workloads is greater than the amount of compute/memory available.
 
+Refer to the ARCHITECTURE.md to learn about how batch queues integrate with
+Nomad's overall architecture.
+
 In the future there may exist different queue implementations that have different
 ways of deciding which batch job to run, but currently the only implementation is
 the Dynamic Priority Queue.
